@@ -51,6 +51,7 @@ body {
   align-items: flex-end;
   gap: 4px;
   padding: 0 10px 8px;
+  /* 药丸形态：整体是一条胶囊，圆角取半高（设计文档第 7 节唯一例外） */
   border-radius: 26px;
   border: 1px solid var(--dock-line);
   background:
@@ -59,8 +60,8 @@ body {
   box-shadow:
     0 18px 50px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  animation: dock-in 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
-  transition: width 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  animation: dock-in 300ms cubic-bezier(0.2, 0, 0, 1);
+  transition: width 260ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 @keyframes dock-in {
@@ -98,7 +99,7 @@ body {
 .track-inner {
   position: relative;
   height: 100%;
-  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
   will-change: transform;
 }
 
@@ -111,11 +112,11 @@ body {
   background: transparent;
   cursor: pointer;
   transform-origin: bottom center;
-  /* 轻微过冲（1.28）带来弹性，但不至于让相邻图标重叠 */
+  /* 统一用 --sm-ease（cubic-bezier(0.2,0,0,1)）：干脆减速，不做过冲（设计文档第 7 节禁止 bounce） */
   transition:
-    width 150ms cubic-bezier(0.34, 1.28, 0.64, 1),
-    height 150ms cubic-bezier(0.34, 1.28, 0.64, 1),
-    left 150ms cubic-bezier(0.34, 1.28, 0.64, 1);
+    width 150ms cubic-bezier(0.2, 0, 0, 1),
+    height 150ms cubic-bezier(0.2, 0, 0, 1),
+    left 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .app:active .glyph,
@@ -142,7 +143,7 @@ body {
     inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1px 0 rgba(0, 0, 0, 0.22),
     0 6px 14px rgba(0, 0, 0, 0.42);
-  animation: icon-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation: icon-pop 360ms cubic-bezier(0.2, 0, 0, 1) backwards;
   transition: transform 130ms ease, opacity 220ms ease, box-shadow 180ms ease;
 }
 
@@ -154,7 +155,7 @@ body {
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
-  animation: icon-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation: icon-pop 360ms cubic-bezier(0.2, 0, 0, 1) backwards;
   transition: transform 130ms ease, filter 180ms ease, opacity 220ms ease;
 }
 
@@ -210,7 +211,7 @@ body {
   width: 100%;
   height: 6px;
   pointer-events: none;
-  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dot {
@@ -221,7 +222,7 @@ body {
   margin-left: -2px;
   border-radius: 50%;
   background: rgba(236, 236, 239, 0.32);
-  transition: left 130ms cubic-bezier(0.2, 0.9, 0.3, 1), background 160ms ease, transform 160ms ease;
+  transition: left 130ms cubic-bezier(0.2, 0, 0, 1), background 160ms ease, transform 160ms ease;
 }
 
 .dot.on {
