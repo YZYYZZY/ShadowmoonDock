@@ -1,0 +1,8 @@
+node_modules
+dist
+.vite
+*.log
+src-tauri/target
+
+# Tauri 生成物
+src-tauri/gen/
