@@ -19,10 +19,15 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # 本地协作总线（可缺省：总线不在时静默降级）
 shadowmoon-bus = { path = "../../../packages/bus" }
-# 窗口枚举与控制：Dock 的全部能力都在这儿
+# 图标导出：抓到 HICON 后要编码成 PNG 才能塞给前端
+png = "0.17"
+base64 = "0.22"
+# 窗口枚举与控制 + 图标提取
 windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
     "Win32_System_Threading",
 ] }
 
