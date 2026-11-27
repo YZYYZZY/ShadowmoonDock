@@ -15,7 +15,7 @@
         "label": "main",
         "title": "Shadowmoon Dock",
         "width": 720,
-        "height": 88,
+        "height": 118,
         "resizable": false,
         "decorations": false,
         "transparent": true,
@@ -27,11 +27,15 @@
         "backgroundColor": "#00000000"
       }
     ],
-    "security": { "csp": null },
+    "security": {
+      "csp": null
+    },
     "withGlobalTauri": false
   },
   "bundle": {
     "active": false,
-    "targets": ["nsis"]
+    "targets": [
+      "nsis"
+    ]
   }
 }

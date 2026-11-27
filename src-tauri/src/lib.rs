@@ -244,7 +244,7 @@ pub fn run() {
         .setup(|app| {
             let window = app.get_webview_window("main").ok_or("找不到主窗口")?;
             // 底部居中：宽 720，高 88，距底 12
-            let _ = dock_place(window.clone(), 720.0, 88.0, 12.0);
+            let _ = dock_place(window.clone(), 720.0, 118.0, 8.0);
 
             let client = shadowmoon_bus::Client::new("dock", "Dock", &["dock"]);
             std::thread::spawn(move || {
