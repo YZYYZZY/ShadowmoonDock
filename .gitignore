@@ -6,3 +6,5 @@ src-tauri/target
 
 # Tauri 生成物
 src-tauri/gen/
+# 构建前移走的旧产物
+dist.bak-*/
