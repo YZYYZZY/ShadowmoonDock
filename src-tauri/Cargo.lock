@@ -3016,6 +3016,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "shadowmoon-covenant"
+version = "0.1.0"
+
+[[package]]
 name = "shadowmoon-dock"
 version = "0.1.0"
 dependencies = [
@@ -3024,6 +3028,7 @@ dependencies = [
  "serde",
  "serde_json",
  "shadowmoon-bus",
+ "shadowmoon-covenant",
  "tauri",
  "tauri-build",
  "tauri-plugin-window-state",
